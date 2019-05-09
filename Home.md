@@ -51,3 +51,6 @@ datalad publish
 ```
 
 ## 4. Export to S3 (git-annex)
+```
+git annex export master --to public-s3
+```
