@@ -9,6 +9,12 @@ for i in tpl-MNI152NLin6Asym/*_atlas-*; do osf upload $i $i; done;
 
 If overwriting files, use ``-f``.
 
+This can be in parallel, e.g.:
+
+```
+ls tpl-MNI152NLin6Asym/*_atlas-Schaefer*.nii.gz | parallel -j8 'osf upload {} {}'
+```
+
 ## 2. Generate Datalad URLs
 ```Python
 from pathlib import Path
