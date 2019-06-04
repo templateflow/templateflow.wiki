@@ -1,5 +1,3 @@
-# Uploading new templates
-
 ## 1. Upload to OSF
 
 ```
