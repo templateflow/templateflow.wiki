@@ -39,6 +39,38 @@ for item in data['data']:
 Path('ho.csv').write_text('\n'.join(hits))
 ```
 
+When there are different cohorts, please use:
+
+```Python
+from pathlib import Path
+from datalad_osf.utils import url_from_key, json_from_url, get_osf_recursive, osf_to_csv
+key = 'ue5gx' # templateflow dataset
+subset = 'tpl-UNCInfant'
+
+toplevel = json_from_url(url_from_key(key))
+for folder in toplevel['data']:
+    if folder['attributes']['name'] == subset:
+        url = folder['links']['move']
+        break
+
+data = json_from_url(url)
+hits = ['name,link']
+for item in data['data']:
+    if item['attributes']['kind'] == 'folder':
+        subdata = json_from_url(item['links']['move'])
+        for subitem in subdata['data']:
+            if subitem['attributes']['kind'] == 'file':
+                name = subitem['attributes']['name']
+                print(name)
+                ext = ''.join(Path(name).suffixes)
+                if '.nii' in ext:
+                    link = subitem['links']['download']
+                    path = subitem['attributes']['materialized']
+                    hits.append(','.join((name, link)))
+Path('uncinfant.csv').write_text('\n'.join(hits))
+```
+
+
 ## 3. Add to datalad:
 
 ```
